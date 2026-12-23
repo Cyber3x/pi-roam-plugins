@@ -1,6 +1,6 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "neven.project-colors",
+	"name": "cyber3x.project-colors",
 	"version": "1.0.0",
 	"title": "Project colors",
 	"description": "Color a project's name and folder icon in the sidebar: right-click the project, then Color…",

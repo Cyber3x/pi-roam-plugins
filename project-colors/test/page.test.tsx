@@ -46,7 +46,7 @@ beforeEach(async () => {
 			},
 			preferences: [[ColorSessions, false]],
 			builtIns: ["things", "transcript", "mentions", "preferences", "commands", "coding"],
-			facets: [{ name: "neven.project-colors", facet: projectColorsWeb }],
+			facets: [{ name: "cyber3x.project-colors", facet: projectColorsWeb }],
 			address: `/w/${pi}?app=pi.coding.app`,
 		},
 		context,
