@@ -1,8 +1,8 @@
 // A project's folder icon in the sidebar, in its color, and the menu item's icon.
 import { FolderIcon, FolderOpenIcon } from "@earendil-works/pi-roam/v1/web";
 import type { RailRow } from "@earendil-works/pi-roam/v1/web/coding";
-import { type Color, colorOf } from "./colors.ts";
-import { ProjectColor } from "./mark.ts";
+import { type Color, colorOf } from "../colors.ts";
+import { ProjectColor } from "../mark.ts";
 import styles from "./project-colors.module.css";
 
 /** The color the reader gave the project of `row`, if any. */

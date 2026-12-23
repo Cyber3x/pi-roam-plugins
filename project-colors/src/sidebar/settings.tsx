@@ -3,7 +3,7 @@
 import { ErrorLine, SwitchRow, useAction } from "@earendil-works/pi-roam/v1/web";
 import { type PreferenceControlProps, usePreference } from "@earendil-works/pi-roam/v1/web/preferences";
 import { useLayoutEffect } from "react";
-import { ColorSessions } from "./choices.ts";
+import { ColorSessions } from "../choices.ts";
 
 export function ColorSessionsHold() {
 	const [on] = usePreference(ColorSessions);

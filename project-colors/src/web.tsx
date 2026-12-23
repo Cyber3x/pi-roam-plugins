@@ -5,10 +5,10 @@ import { pageHold } from "@earendil-works/pi-roam/v1/web";
 import { CodingRailRows } from "@earendil-works/pi-roam/v1/web/coding";
 import { preferenceView } from "@earendil-works/pi-roam/v1/web/preferences";
 import { ColorSessions } from "./choices.ts";
-import { ProjectFolder } from "./folder.tsx";
 import { messages } from "./messages.ts";
-import { COLOR_ACTION, PickerHold } from "./picker.tsx";
-import { ColorSessionsHold, ColorSessionsRow } from "./settings.tsx";
+import { ProjectFolder } from "./sidebar/folder.tsx";
+import { COLOR_ACTION, PickerHold } from "./sidebar/picker.tsx";
+import { ColorSessionsHold, ColorSessionsRow } from "./sidebar/settings.tsx";
 
 export default defineFacet((_host, self) => {
 	self.contribute(CodingRailRows, [{ kind: Project.name, icon: ProjectFolder, actions: [COLOR_ACTION] }]);

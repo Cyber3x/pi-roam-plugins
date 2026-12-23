@@ -8,9 +8,9 @@ import { type PageStandIns, pageStandIns } from "@earendil-works/pi-roam/v1/test
 import { PageView as PageHost, RowList, usePageView, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceViews } from "@earendil-works/pi-roam/v1/web/preferences";
 import { waitFor } from "@testing-library/dom";
-import { ColorSessions } from "../choices.ts";
-import { ProjectColor } from "../mark.ts";
-import projectColorsWeb from "../web.tsx";
+import { ColorSessions } from "../src/choices.ts";
+import { ProjectColor } from "../src/mark.ts";
+import projectColorsWeb from "../src/web.tsx";
 
 const pi = ids.workspace("pi");
 const shop = ids.workspace("shop");

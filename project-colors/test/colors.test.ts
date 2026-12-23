@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { it } from "node:test";
-import { COLORS, colorOf } from "../colors.ts";
+import { COLORS, colorOf } from "../src/colors.ts";
 
 it("reads a mark's color, and none from no mark or one it doesn't know", () => {
 	assert.equal(colorOf("teal"), "teal");
@@ -9,6 +9,6 @@ it("reads a mark's color, and none from no mark or one it doesn't know", () => {
 });
 
 it("has a shade for every color", async () => {
-	const css = await readFile(new URL("../project-colors.module.css", import.meta.url), "utf8");
+	const css = await readFile(new URL("../src/sidebar/project-colors.module.css", import.meta.url), "utf8");
 	for (const color of COLORS) assert.ok(css.includes(`[data-project-color="${color}"]`), color);
 });

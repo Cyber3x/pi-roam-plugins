@@ -6,11 +6,11 @@ import { ErrorLine, FolderIcon, SheetFrame, useAction, useHeld, useMessages } fr
 import type { RailAction } from "@earendil-works/pi-roam/v1/web/coding";
 import { useDialog } from "@earendil-works/pi-roam/v1/web/kit";
 import { useSyncExternalStore } from "react";
-import { COLORS } from "./colors.ts";
+import { COLORS } from "../colors.ts";
+import { type ColorChoice, ProjectColor } from "../mark.ts";
+import { messages } from "../messages.ts";
+import { projectColorsPlugin } from "../plugin.ts";
 import { colorOfRow, PaintIcon } from "./folder.tsx";
-import { type ColorChoice, ProjectColor } from "./mark.ts";
-import { messages } from "./messages.ts";
-import { projectColorsPlugin } from "./plugin.ts";
 import styles from "./project-colors.module.css";
 
 type Picking = { readonly project: WorkspaceId; readonly name: string; readonly color: ColorChoice };
