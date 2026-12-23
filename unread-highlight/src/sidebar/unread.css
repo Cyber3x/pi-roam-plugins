@@ -2,7 +2,9 @@
  * coding and sessions plugins' own markup, not public API: check them if the highlight is gone after an update.
  * The --unread-* values and the data-unread-* attributes are the person's choices, set on the root by `look.tsx`. */
 :has(> a[data-coding-row]):has([data-session-mark="unread"]) {
-	background: var(--unread-background);
+	--unread-fill: var(--unread-background);
+	/* The image alone, so a selected or hovered row's own fill still shows where the highlight fades out. */
+	background-image: linear-gradient(to right, var(--unread-fill) 40%, transparent);
 }
 
 :has(> a[data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name] {
@@ -11,7 +13,8 @@
 }
 
 /* Without the dot: out of sight, still read by assistive technology, and the time it stood in for (its next sibling,
- * which the sidebar hides while a mark shows) back in its place. */
+ * which the sidebar hides while a mark shows) back in its place. It keeps its own color, as it
+ * stands where the highlight has faded out. */
 [data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) {
 	position: absolute;
 	inline-size: 1px;
@@ -26,12 +29,6 @@
 	inline-size: auto;
 	block-size: auto;
 	clip-path: none;
-	color: var(--unread-text);
-}
-
-/* The time has a gray of its own in there: the name's color instead, so it reads on any background. */
-[data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) + span [data-coding-session-time] {
-	color: inherit;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -39,31 +36,30 @@
 		animation: unread-highlight-pulse 1.2s ease-in-out infinite alternate;
 	}
 
-	[data-unread-pulse] :has(> a[data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name],
-	[data-unread-pulse][data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) + span {
+	[data-unread-pulse] :has(> a[data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name] {
 		animation: unread-highlight-pulse-text 1.2s ease-in-out infinite alternate;
 	}
 }
 
 @media (hover: hover) {
 	:root :has(> a[data-coding-row]):has([data-session-mark="unread"]):hover {
-		background: var(--unread-background-hover);
+		--unread-fill: var(--unread-background-hover);
+		/* Again, as the sidebar's own hover takes the image away. */
+		background-image: linear-gradient(to right, var(--unread-fill) 40%, transparent);
 		animation: none;
 	}
 
-	:root
-		:has(> a[data-coding-row]):has([data-session-mark="unread"]):hover
-		:is([data-coding-row-name], [data-coding-status] + span) {
+	:root :has(> a[data-coding-row]):has([data-session-mark="unread"]):hover [data-coding-row-name] {
 		animation: none;
 	}
 }
 
 @keyframes unread-highlight-pulse {
 	from {
-		background: var(--unread-background);
+		--unread-fill: var(--unread-background);
 	}
 	to {
-		background: transparent;
+		--unread-fill: transparent;
 	}
 }
 
@@ -74,4 +70,11 @@
 	to {
 		color: var(--unread-text-faded);
 	}
+}
+
+/* The color the highlight starts in. Registered as a color, as a gradient itself can't be animated. */
+@property --unread-fill {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: transparent;
 }

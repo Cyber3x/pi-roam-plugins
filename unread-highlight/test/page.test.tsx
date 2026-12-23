@@ -3,13 +3,15 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, it } from "node:test";
 import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
+import { Project } from "@earendil-works/pi-roam/v1/coding";
 import { ReadAt, ROOT_MAIN, SessionWorkspace } from "@earendil-works/pi-roam/v1/sessions";
 import { ids } from "@earendil-works/pi-roam/v1/testing";
-import { type PageStandIns, pageStandIns } from "@earendil-works/pi-roam/v1/testing/page";
+import { type PageStandIns, pageStandIns, type StandInPlace } from "@earendil-works/pi-roam/v1/testing/page";
 import { PageView as PageHost, RowList, usePageView, useRegistry } from "@earendil-works/pi-roam/v1/web";
 import { PreferenceViews } from "@earendil-works/pi-roam/v1/web/preferences";
 import { fireEvent, waitFor } from "@testing-library/dom";
 import { Background, BackgroundCustom, Bold, Dot, Pulse, Text, TextCustom } from "../src/choices.ts";
+import { UnreadSessions } from "../src/unread-sessions.ts";
 import unreadHighlightWeb from "../src/web.tsx";
 
 const pi = ids.workspace("pi");
@@ -46,6 +48,13 @@ const session = (id: string, name: string, read: number) => ({
 	marks: { [ReadAt.name]: read },
 });
 
+const project = (id: string, name: string, children: readonly StandInPlace[]): StandInPlace => ({
+	workspace: ids.workspace(id),
+	kind: Project.name,
+	name,
+	children,
+});
+
 beforeEach(async () => {
 	localStorage.clear();
 	page = await pageStandIns(
@@ -54,7 +63,14 @@ beforeEach(async () => {
 				workspace: pi,
 				kind: ids.kind("pi.things.pi"),
 				name: "Root",
-				children: [session("unread", "Fix the feed", 1), session("read", "Tidy up", 2)],
+				children: [
+					session("unread", "Fix the feed", 1),
+					session("read", "Tidy up", 2),
+					project("shop", "Webshop", [project("icons", "Icons", [session("inside", "Export set", 1)])]),
+					project("notes", "Notes", [
+						{ ...session("pinned", "Rotate the keys", 1), marks: { [ReadAt.name]: 1, "pi.coding.pinned": true } },
+					]),
+				],
 			},
 			preferences: [
 				[Background, "blue"],
@@ -64,6 +80,13 @@ beforeEach(async () => {
 				[TextCustom, "#0b57d0"],
 				[Bold, true],
 				[Dot, false],
+			],
+			selections: [
+				{
+					selection: UnreadSessions,
+					workspace: pi,
+					rows: ["unread", "inside", "pinned"].map((id) => ids.workspace(id)),
+				},
 			],
 			builtIns: ["things", "transcript", "mentions", "preferences", "commands", "sessions", "coding"],
 			facets: [{ name: "cyber3x.unread-highlight", facet: unreadHighlightWeb }],
@@ -111,5 +134,20 @@ it("offers a color picker for a custom background, and saves its color", async (
 	fireEvent.input(picker, { target: { value: "#0b2a5b" } });
 	await waitFor(() => assert.equal(look("background"), "#0b2a5b"));
 	assert.equal(look("text"), "white");
+	assert.deepEqual(page.errors, []);
+});
+
+it("styles the places above an unread session, each while folded, and not a pinned one's", async () => {
+	const css = () =>
+		document.adoptedStyleSheets.flatMap((sheet) => [...sheet.cssRules].map((rule) => rule.cssText)).join("\n");
+	await waitFor(() => assert.match(css(), /data-coding-fold="?shop/));
+	assert.match(css(), /data-coding-fold="?icons/);
+	assert.doesNotMatch(css(), /data-coding-fold="?notes/);
+	const row = page.screen.getByRole("link", { name: "Webshop" }).parentElement;
+	const folded = () =>
+		row?.matches(':has(> a[data-coding-row]):has(> [data-coding-fold="shop"][aria-expanded="false"])');
+	assert.equal(folded(), true);
+	await page.user.click(page.screen.getByRole("button", { name: "Show what is in Webshop" }));
+	await waitFor(() => assert.equal(folded(), false));
 	assert.deepEqual(page.errors, []);
 });

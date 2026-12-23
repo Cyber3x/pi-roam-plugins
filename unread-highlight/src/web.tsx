@@ -6,10 +6,12 @@ import { Background, BackgroundCustom, Bold, Dot, Pulse, Text, TextCustom } from
 import { BACKGROUNDS, TEXT_COLORS } from "./colors.ts";
 import { messages } from "./messages.ts";
 import { colorRow, switchRow } from "./settings/rows.tsx";
+import { FoldedUnreadHold } from "./sidebar/folded.tsx";
 import { UnreadLookHold } from "./sidebar/look.tsx";
 
 export default defineFacet((_host, self) => {
 	pageHold(self, UnreadLookHold);
+	pageHold(self, FoldedUnreadHold);
 	const group = messages.message("group");
 	preferenceView(self, {
 		preference: Background,

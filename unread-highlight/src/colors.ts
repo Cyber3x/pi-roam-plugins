@@ -17,7 +17,7 @@ const BACKGROUND_CSS: Readonly<Record<Exclude<BackgroundColor, "custom">, Fill>>
 	orange: fill(60),
 	pink: fill(0),
 	purple: fill(300),
-	none: { rest: "transparent", hover: "var(--semantic-color-background-fill-ghost-neutral-hover)" },
+	none: { rest: "transparent", hover: "transparent" },
 };
 
 const TEXT_CSS: Readonly<Record<Exclude<TextColor, "custom">, string>> = {
