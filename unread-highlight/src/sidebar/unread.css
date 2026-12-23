@@ -1,0 +1,77 @@
+/* A sidebar row (the parent of its `data-coding-row` link) whose session has an unread answer. These attributes are the
+ * coding and sessions plugins' own markup, not public API: check them if the highlight is gone after an update.
+ * The --unread-* values and the data-unread-* attributes are the person's choices, set on the root by `look.tsx`. */
+:has(> a[data-coding-row]):has([data-session-mark="unread"]) {
+	background: var(--unread-background);
+}
+
+:has(> a[data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name] {
+	color: var(--unread-text);
+	font-weight: var(--unread-weight);
+}
+
+/* Without the dot: out of sight, still read by assistive technology, and the time it stood in for (its next sibling,
+ * which the sidebar hides while a mark shows) back in its place. */
+[data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) {
+	position: absolute;
+	inline-size: 1px;
+	min-inline-size: 0;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+[data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) + span {
+	position: static;
+	inline-size: auto;
+	block-size: auto;
+	clip-path: none;
+	color: var(--unread-text);
+}
+
+/* The time has a gray of its own in there: the name's color instead, so it reads on any background. */
+[data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) + span [data-coding-session-time] {
+	color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-unread-pulse] :has(> a[data-coding-row]):has([data-session-mark="unread"]) {
+		animation: unread-highlight-pulse 1.2s ease-in-out infinite alternate;
+	}
+
+	[data-unread-pulse] :has(> a[data-coding-row]):has([data-session-mark="unread"]) [data-coding-row-name],
+	[data-unread-pulse][data-unread-no-dot] [data-coding-status]:has([data-session-mark="unread"]) + span {
+		animation: unread-highlight-pulse-text 1.2s ease-in-out infinite alternate;
+	}
+}
+
+@media (hover: hover) {
+	:root :has(> a[data-coding-row]):has([data-session-mark="unread"]):hover {
+		background: var(--unread-background-hover);
+		animation: none;
+	}
+
+	:root
+		:has(> a[data-coding-row]):has([data-session-mark="unread"]):hover
+		:is([data-coding-row-name], [data-coding-status] + span) {
+		animation: none;
+	}
+}
+
+@keyframes unread-highlight-pulse {
+	from {
+		background: var(--unread-background);
+	}
+	to {
+		background: transparent;
+	}
+}
+
+@keyframes unread-highlight-pulse-text {
+	from {
+		color: var(--unread-text);
+	}
+	to {
+		color: var(--unread-text-faded);
+	}
+}
