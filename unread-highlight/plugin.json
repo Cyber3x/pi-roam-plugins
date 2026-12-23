@@ -1,8 +1,0 @@
-{
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "cyber3x.unread-highlight",
-	"version": "1.0.0",
-	"title": "Unread highlight",
-	"description": "Highlights sessions with an answer you haven't read in the sidebar, and folded projects with one inside. Choose the background, pulse, text color, bold name and blue dot in Your settings, Preferences.",
-	"requires": ["pi.preferences", "pi.sessions"]
-}

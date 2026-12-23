@@ -2,3 +2,11 @@
 	path = project-colors
 	url = https://github.com/Cyber3x/pi-roam-project-colors.git
 	branch = main
+[submodule "steady-sidebar"]
+	path = steady-sidebar
+	url = https://github.com/Cyber3x/pi-roam-steady-sidebar.git
+	branch = main
+[submodule "unread-highlight"]
+	path = unread-highlight
+	url = https://github.com/Cyber3x/pi-roam-unread-highlight.git
+	branch = main

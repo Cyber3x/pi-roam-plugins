@@ -1,8 +1,0 @@
-{
-	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
-	"name": "cyber3x.steady-sidebar",
-	"version": "1.0.0",
-	"title": "Steady sidebar",
-	"description": "Keeps the sessions in the sidebar where they are: the newest made first, whatever happens in them.",
-	"requires": ["pi.coding"]
-}
