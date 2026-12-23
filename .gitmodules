@@ -1,0 +1,4 @@
+[submodule "project-colors"]
+	path = project-colors
+	url = https://github.com/Cyber3x/pi-roam-project-colors.git
+	branch = main
