@@ -1,0 +1,7 @@
+# Every plugin folder is ignored until it is published.
+/*/
+
+# Published plugins: add one line per plugin, e.g. !/github/
+
+# Never commit these, also inside published plugins.
+node_modules/
