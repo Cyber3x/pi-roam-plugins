@@ -1,0 +1,85 @@
+/* The names' colors rest on the coding plugin's own markup (`data-coding-*`), not public API: Pi Roam has no extension point
+ * for them. Check it if names lose their color after an update. */
+
+/* A color's shades, light theme then dark, dark enough or light enough to read as text: on whatever has the color, and on
+ * the sidebar item whose own row's fold button holds the folder that has it. All in that item, its sessions among it,
+ * inherits the shade, up to a project further in, which sets its own or none. */
+:is([data-project-color="red"], :has(> * > [data-coding-fold] [data-project-color="red"])) {
+	--project-color: light-dark(oklch(54% 0.2 25), oklch(72% 0.16 25));
+}
+
+:is([data-project-color="orange"], :has(> * > [data-coding-fold] [data-project-color="orange"])) {
+	--project-color: light-dark(oklch(55% 0.14 52), oklch(77% 0.15 52));
+}
+
+:is([data-project-color="yellow"], :has(> * > [data-coding-fold] [data-project-color="yellow"])) {
+	--project-color: light-dark(oklch(55% 0.113 90), oklch(85% 0.15 90));
+}
+
+:is([data-project-color="green"], :has(> * > [data-coding-fold] [data-project-color="green"])) {
+	--project-color: light-dark(oklch(52% 0.14 148), oklch(78% 0.16 148));
+}
+
+:is([data-project-color="teal"], :has(> * > [data-coding-fold] [data-project-color="teal"])) {
+	--project-color: light-dark(oklch(52% 0.088 195), oklch(79% 0.11 195));
+}
+
+:is([data-project-color="blue"], :has(> * > [data-coding-fold] [data-project-color="blue"])) {
+	--project-color: light-dark(oklch(53% 0.18 255), oklch(73% 0.13 255));
+}
+
+:is([data-project-color="purple"], :has(> * > [data-coding-fold] [data-project-color="purple"])) {
+	--project-color: light-dark(oklch(53% 0.2 300), oklch(73% 0.15 300));
+}
+
+:is([data-project-color="pink"], :has(> * > [data-coding-fold] [data-project-color="pink"])) {
+	--project-color: light-dark(oklch(54% 0.2 350), oklch(77% 0.15 350));
+}
+
+:has(> * > [data-coding-fold] [data-project-color="none"]) {
+	--project-color: initial;
+}
+
+[data-project-color] {
+	color: var(--project-color, currentColor);
+}
+
+/* A project's sessions' names, where the person turned that on; not the things a session lists. The link counts for nothing in
+ * the rule's weight, so a plugin marking a session's state, as unread, colors over it. */
+[data-project-color-sessions] [data-coding-item-of="session"] :where(a[data-coding-row]) [data-coding-row-name] {
+	color: var(--project-color, inherit);
+}
+
+/* The project's name. */
+:has(> a[data-coding-row]):has([data-project-color]) [data-coding-row-name] {
+	color: var(--project-color, inherit);
+}
+
+/* The closed folder, or the open one inside a fold button that says it is expanded (its ARIA state). Anywhere else, as in
+ * the phone's menu, the closed one. */
+.open {
+	display: none;
+}
+
+button[aria-expanded="true"] .open {
+	display: inline;
+}
+
+button[aria-expanded="true"] .closed {
+	display: none;
+}
+
+.colors {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.color {
+	justify-content: flex-start;
+}
+
+.color[aria-pressed="true"] {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}

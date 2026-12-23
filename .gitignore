@@ -2,6 +2,7 @@
 /*/
 
 # Published plugins: add one line per plugin, e.g. !/github/
+!/project-colors/
 
 # Never commit these, also inside published plugins.
 node_modules/
